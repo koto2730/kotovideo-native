@@ -1,0 +1,21 @@
+# Windows (MSVC) で ffmpeg-next (ffmpeg-sys-next) をビルド・実行するための環境変数の例。
+# このファイルを .cargo/config.toml にコピーし、各パスを自分の環境に合わせて書き換えてください。
+# (.cargo/config.toml は環境依存のため .gitignore 済みです)
+#
+# 前提: vcpkg で `vcpkg install ffmpeg[x264,ffmpeg]:x64-windows` 済みであること。
+#
+# Linux / macOS では pkg-config または Homebrew / システム標準の FFmpeg を使うため、
+# このファイルは不要です。
+[env]
+VCPKG_ROOT = "C:/path/to/vcpkg"
+VCPKGRS_DYNAMIC = "1"
+LIBCLANG_PATH = "C:/path/to/llvm/bin"
+BINDGEN_EXTRA_CLANG_ARGS = "--target=x86_64-pc-windows-msvc"
+
+# bindgen が MSVC / Windows SDK のヘッダを見つけられない場合のみ、INCLUDE / LIB を明示してください。
+# (Developer Command Prompt / Developer PowerShell から cargo を実行する場合は通常不要です)
+# INCLUDE = { value = "<MSVC include>;<Windows Kits include (ucrt/um/shared)>;C:\\path\\to\\vcpkg\\installed\\x64-windows\\include", force = true }
+# LIB = { value = "<MSVC lib\\x64>;<Windows Kits lib (ucrt/um)\\x64>;C:\\path\\to\\vcpkg\\installed\\x64-windows\\lib", force = true }
+
+# NOTE: 実行時の DLL 探索 (avcodec-*.dll 等) は PATH 経由ではなく、build.rs が
+# target/<profile>/ 直下と ffmpeg_dlls/ へ vcpkg の DLL をコピーする方式にしています (Windows 限定)。

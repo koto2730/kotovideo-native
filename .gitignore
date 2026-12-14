@@ -1,0 +1,10 @@
+/target
+
+# 環境依存のビルド設定 (.cargo/config.toml.example をコピーして作成)
+/.cargo/config.toml
+
+# build.rs が vcpkg からコピーする FFmpeg DLL (GPL を含むためリポジトリには含めない)
+/ffmpeg_dlls/
+
+# scripts/collect-gpl-sources.ps1 の出力
+/dist/
